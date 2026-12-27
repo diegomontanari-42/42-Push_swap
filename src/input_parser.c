@@ -114,10 +114,10 @@ int	ft_atoi2(const char *str)
 		if (!ft_isdigit(*str))
 			ft_error();
 		result = result * 10 + (*str - '0');
+		if ((sign * result) > 2147483647 || (sign * result) < -2147483648)
+			ft_error();
 		str++;
 	}
-	if ((sign * result) > 2147483647 || (sign * result) < -2147483648)
-		ft_error();
 	return ((int)(sign * result));
 }
 
